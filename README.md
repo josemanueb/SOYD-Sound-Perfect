@@ -10,6 +10,9 @@ No necesita ffmpeg ni programas externos: lee y escribe el audio por sí misma.
 funciona en cualquier PC con Windows, desde cualquier carpeta o un pendrive, sin
 instalar nada. Solo tienes que copiar la carpeta entera.
 
+[![Tests](https://github.com/josemanueb/SOYD-Sound-Perfect/actions/workflows/tests.yml/badge.svg)](https://github.com/josemanueb/SOYD-Sound-Perfect/actions/workflows/tests.yml)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
 ![Interfaz de SOYD Sound Perfect](captura.png)
 
 ---
@@ -226,13 +229,15 @@ python demo.py --preset "Concierto" --segundos 40
 python autotest.py
 ```
 
-Verifica **32 propiedades** del motor: que el ambiente no altera la suma mono, que
+Verifica **36 comprobaciones** del motor: que el ambiente no altera la suma mono, que
 los graves siguen centrados al ensanchar, que la reverb deja cola, que el
 limitador respeta el techo **sin deformar la onda**, que el perfil automático
 ajusta bien cada tipo de material y que no inventa cambios donde no toca, el
 remuestreo, la ida y vuelta MP3 (byte a byte), la copia de etiquetas y carátula,
 que el MP3 de música real no recorta, la exportación a WAV/FLAC/Opus, que la
 interfaz exporte sin errores de hilos y el rendimiento.
+
+El CI (`.github/workflows/tests.yml`) ejecuta esta suite en **Linux y Windows** en cada push y pull request.
 
 ---
 
@@ -258,7 +263,7 @@ SOYD Sound Perfect/
 ├─ INICIAR.bat                  lanzador de la aplicación
 ├─ INSTALAR_DEPENDENCIAS.bat    repara o amplía el motor (rara vez hace falta)
 ├─ app.py                       interfaz gráfica (Tkinter)
-├─ autotest.py                  32 comprobaciones automáticas
+├─ autotest.py                  36 comprobaciones automáticas
 ├─ demo.py                      generador de la música de demo
 ├─ crear_icono.py               genera icono.ico desde código
 ├─ captura.png                  captura de la interfaz
@@ -355,7 +360,7 @@ analyses each track and adapts the profile to the material.
 - **No dependencies:** reads and writes audio by itself (no ffmpeg needed).
 - **Portable:** the Release ZIP bundles its own Python runtime — copy the folder
   anywhere (a USB stick, another PC) and it just works. ~220 MB.
-- **Verified:** 32 automated checks, including mono compatibility, peak ceiling
+- **Verified:** 36 automated checks, including mono compatibility, peak ceiling
   and MP3 round-trip.
 - **Licence:** GPL-3.0-or-later.
 
