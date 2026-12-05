@@ -255,7 +255,10 @@ _CAMPO_DE_ID3["TYER"] = "date"          # etiquetas antiguas (ID3v2.3)
 
 def titulo_desde_nombre(path: str) -> str:
     """Titulo de reserva a partir del nombre del archivo."""
-    base = os.path.splitext(os.path.basename(path))[0]
+    # Se normalizan ambos separadores: la ruta puede llegar con "\\" (Windows)
+    # o "/" (Linux). Asi el nombre se extrae bien en cualquier SO y la suite
+    # de pruebas puede ejecutarse tambien en CI Linux.
+    base = os.path.splitext(os.path.basename(path.replace("\\", "/")))[0]
     limpio = base.replace("_", " ").replace("  ", " ").strip(" -")
     return limpio or "Sin título"
 

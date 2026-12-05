@@ -403,5 +403,5 @@ minuto**. Es solo la primera vez en cada ubicación; después abre en 4 segundos
 - Todo el procesado es **local**: ninguna canción sale de tu equipo.
 - Los archivos temporales de escucha se guardan en
   `%TEMP%\SOYD Sound Perfect` y se van reemplazando solos.
-- La app nunca sube el pico por encima de −1 dBFS, así que no hay recorte
+- La app nunca sube el pico por encima de −1,5 dBFS, así que no hay recorte
   digital ni distorsión por saturación.
