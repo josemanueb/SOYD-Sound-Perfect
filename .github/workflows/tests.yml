@@ -1,0 +1,43 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  autotest:
+    # La app es para Windows, pero el motor DSP tambien debe funcionar en
+    # Linux. Se prueban ambos para no dejar ciego ninguno de los dos.
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Dependencias del sistema (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsndfile1 xvfb
+
+      - name: Dependencias de Python
+        run: pip install -r requirements.txt
+
+      - name: Comprobaciones automáticas (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python autotest.py
+
+      - name: Comprobaciones automáticas (Windows)
+        if: runner.os == 'Windows'
+        run: python autotest.py
